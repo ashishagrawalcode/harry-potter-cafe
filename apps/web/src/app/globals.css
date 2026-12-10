@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-obsidian: #080c0a;
+  --color-midnight-forest: #121c16;
+  --color-emerald: #234b36;
+  --color-antique-gold: #c4a264;
+  --color-burgundy: #702a38;
+  --color-parchment: #e8dcc4;
+  --color-candlelight: #f2bb68;
+  --color-muted: #9a9d91;
+  --color-gold-highlight: #d7bd87;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--color-obsidian);
+  --color-midnight-forest: var(--color-midnight-forest);
+  --color-emerald: var(--color-emerald);
+  --color-antique-gold: var(--color-antique-gold);
+  --color-burgundy: var(--color-burgundy);
+  --color-parchment: var(--color-parchment);
+  --color-candlelight: var(--color-candlelight);
+  --color-muted: var(--color-muted);
+  --color-gold-highlight: var(--color-gold-highlight);
+  --font-harry: var(--font-harry), var(--font-cinzel), Georgia, serif;
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-parchment);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn-enchanted {
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-enchanted::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(242, 187, 104, 0.38) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-enchanted:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-enchanted:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(196, 162, 100, 0.28);
+}
+
+.btn-enchanted:hover .btn-label {
+  animation: spell-scatter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes spell-scatter {
+  0% {
+    letter-spacing: 0.2em;
+    opacity: 1;
+  }
+  40% {
+    letter-spacing: 0.38em;
+    opacity: 0.45;
+    text-shadow: 0 0 14px rgba(242, 187, 104, 0.9);
+  }
+  100% {
+    letter-spacing: 0.2em;
+    opacity: 1;
+    text-shadow: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.btn-enchanted:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 0 30px rgba(242, 187, 104, 0.55);
+}
+
+.card-enchanted {
+  position: relative;
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+  border: 1px solid rgba(196, 162, 100, 0.25);
+  background: linear-gradient(
+    145deg,
+    rgba(18, 28, 22, 0.82),
+    rgba(8, 12, 10, 0.92)
+  );
+  backdrop-filter: blur(10px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.card-enchanted:hover {
+  transform: translateY(-3px);
+  border-color: rgba(242, 187, 104, 0.6);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(196, 162, 100, 0.14);
 }
