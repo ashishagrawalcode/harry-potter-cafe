@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "assets": [
+    {
+      "id": "VID-ENT-01",
+      "source": "assets-source/videos/CIN-001-entrance.mp4",
+      "outputPath": "/assets/videos/entrance/gateway-opening.mp4",
+      "posterPath": "/assets/images/posters/gateway-poster.webp",
+      "startTime": 0,
+      "endTime": 5,
+      "duration": 5,
+      "resolution": "1920x1080",
+      "format": "video/mp4",
+      "purpose": "Scene 01 — Skippable first-visit gateway entrance",
+      "priority": "P1"
+    },
+    {
+      "id": "VID-TRN-01",
+      "source": "assets-source/videos/CIN-001-entrance.mp4",
+      "outputPath": "/assets/videos/transitions/golden-mist.mp4",
+      "startTime": 22,
+      "endTime": 25,
+      "duration": 3,
+      "resolution": "1920x1080",
+      "format": "video/mp4",
+      "purpose": "Scene transition golden mist overlay",
+      "priority": "P2"
+    },
+    {
+      "id": "IMG-PST-01",
+      "source": "assets-source/videos/CIN-001-entrance.mp4",
+      "outputPath": "/assets/images/posters/gateway-poster.webp",
+      "startTime": 4,
+      "endTime": 4,
+      "duration": 0,
+      "resolution": "1920x1080",
+      "format": "image/webp",
+      "purpose": "Gateway poster & reduced-motion fallback",
+      "priority": "P0"
+    }
+  ]
+}
