@@ -26,7 +26,9 @@ export function LazySceneVideo({ src, poster, label, className = "" }: LazyScene
 
   // Reduced motion: start paused, the viewer can opt in
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      queueMicrotask(() => setPaused(true));
+    }
   }, []);
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function LazySceneVideo({ src, poster, label, className = "" }: LazyScene
 
   // Only fetch the video once it is both near the viewport and allowed to play
   useEffect(() => {
-    if (isVisible && !paused) setShouldLoad(true);
+    if (isVisible && !paused) queueMicrotask(() => setShouldLoad(true));
   }, [isVisible, paused]);
 
   useEffect(() => {

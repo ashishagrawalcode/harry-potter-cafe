@@ -294,7 +294,7 @@ export default function PotionLabPage() {
             />
             <p className="font-serif text-lg text-parchment/75">
               Choose a base, pick up to four essences and set the strength. The flask on the right
-              shows what you're brewing.
+              shows what you&apos;re brewing.
             </p>
           </div>
 

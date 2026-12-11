@@ -69,8 +69,10 @@ export default function HousesPage() {
   useEffect(() => {
     const saved = readHouse();
     if (saved) {
-      setResultName(saved);
-      setPhase("result");
+      queueMicrotask(() => {
+        setResultName(saved);
+        setPhase("result");
+      });
     }
     const t = setTimeout(() => setBarsOn(true), 200);
     return () => {

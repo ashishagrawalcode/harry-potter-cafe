@@ -23,8 +23,10 @@ export default function ProfilePage() {
   const [name, setName] = useState("");
 
   useEffect(() => {
-    setHouse(readHouse());
-    setName(readName());
+    queueMicrotask(() => {
+      setHouse(readHouse());
+      setName(readName());
+    });
   }, []);
 
   const h = houseByName(house);

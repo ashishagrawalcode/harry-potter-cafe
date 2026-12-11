@@ -37,8 +37,8 @@ function useInView<T extends HTMLElement>(threshold = 0.2) {
     const el = ref.current;
     if (!el) return;
     if (prefersReduced()) {
-      setInView(true);
-      return;
+      const id = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(id);
     }
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -87,8 +87,8 @@ function CountUp({ to, active }: { to: number; active: boolean }) {
   useEffect(() => {
     if (!active) return;
     if (prefersReduced()) {
-      setV(to);
-      return;
+      const id = requestAnimationFrame(() => setV(to));
+      return () => cancelAnimationFrame(id);
     }
     let raf = 0;
     const t0 = performance.now();

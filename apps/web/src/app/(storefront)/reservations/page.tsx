@@ -105,9 +105,12 @@ export default function ReservationsPage() {
 
   // Resolved after mount so server and client markup match
   useEffect(() => {
-    const n = new Date();
-    setToday(toISO(n));
-    setNowMins(n.getHours() * 60 + n.getMinutes());
+    const id = requestAnimationFrame(() => {
+      const n = new Date();
+      setToday(toISO(n));
+      setNowMins(n.getHours() * 60 + n.getMinutes());
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const isToday = date !== "" && date === today;
@@ -361,7 +364,7 @@ export default function ReservationsPage() {
               </div>
               {party > 8 && (
                 <p className="font-serif text-sm text-candlelight">
-                  For parties over eight, we'll confirm availability by owl before holding the table.
+                  For parties over eight, we&apos;ll confirm availability by owl before holding the table.
                 </p>
               )}
 

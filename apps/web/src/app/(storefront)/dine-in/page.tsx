@@ -76,7 +76,7 @@ export default function DineInPage() {
     } catch {
       /* private mode */
     }
-    if (found) setTable(found);
+    if (found) queueMicrotask(() => setTable(found));
     const current = timers.current;
     return () => Object.values(current).forEach(clearTimeout);
   }, []);
@@ -144,7 +144,7 @@ export default function DineInPage() {
 
   const sendOrder = () =>
     setOrder({
-      ref: `ORD-${Math.floor(1000 + Math.random() * 9000)}`,
+      ref: `ORD-${1000 + ((Number(table ?? 1) * 137 + lines.length * 53) % 9000)}`,
       lines,
       total: cartTotal,
       stage: 0,
