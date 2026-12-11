@@ -10,6 +10,9 @@ interface EnchantedHeadingProps {
   text: string;
   as?: "h1" | "h2" | "h3";
   trigger?: "mount" | "scroll";
+  /** Delays mount assembly until the preceding sequence (e.g. Gateway) completes. */
+  ready?: boolean;
+  delay?: number;
   className?: string;
 }
 
@@ -23,6 +26,8 @@ export function EnchantedHeading({
   text,
   as: Tag = "h2",
   trigger = "scroll",
+  ready = true,
+  delay = 0.08,
   className = "",
 }: EnchantedHeadingProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -31,25 +36,31 @@ export function EnchantedHeading({
     const el = headingRef.current;
     if (!el) return;
 
+    const chars = el.querySelectorAll<HTMLElement>("[data-char]");
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     if (prefersReducedMotion) {
+      gsap.set(chars, { opacity: 1, clearProps: "transform" });
       return;
     }
 
-    const chars = el.querySelectorAll<HTMLElement>("[data-char]");
+    if (trigger === "mount" && !ready) {
+      gsap.set(chars, { opacity: 0 });
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const fromVars = {
         opacity: 0,
-        x: (i: number) => Math.sin(i * 2.1) * 120,
-        y: (i: number) => Math.cos(i * 1.7) * 75,
-        z: (i: number) => -110 + (i % 4) * 50,
-        rotateX: (i: number) => (i % 2 === 0 ? 1 : -1) * 35,
-        rotateY: (i: number) => (i % 3 === 0 ? 1 : -1) * 45,
-        rotateZ: (i: number) => Math.sin(i) * 16,
-        scale: 0.72,
+        x: (i: number) => Math.sin(i * 2.1) * 140,
+        y: (i: number) => Math.cos(i * 1.7) * 85,
+        z: (i: number) => -140 + (i % 4) * 60,
+        rotateX: (i: number) => (i % 2 === 0 ? 1 : -1) * 38,
+        rotateY: (i: number) => (i % 3 === 0 ? 1 : -1) * 48,
+        rotateZ: (i: number) => Math.sin(i) * 18,
+        scale: 0.68,
       };
 
       const toVars: gsap.TweenVars = {
@@ -61,13 +72,14 @@ export function EnchantedHeading({
         rotateY: 0,
         rotateZ: 0,
         scale: 1,
-        duration: 1.1,
-        stagger: 0.03,
+        duration: 1.2,
+        stagger: 0.032,
         ease: "power3.out",
+        clearProps: "willChange",
       };
 
       if (trigger === "mount") {
-        gsap.fromTo(chars, fromVars, { ...toVars, delay: 0.15 });
+        gsap.fromTo(chars, fromVars, { ...toVars, delay });
       } else {
         gsap.fromTo(chars, fromVars, {
           ...toVars,
@@ -82,7 +94,7 @@ export function EnchantedHeading({
     }, el);
 
     return () => ctx.revert();
-  }, [text, trigger]);
+  }, [text, trigger, ready, delay]);
 
   const words = text.split(" ");
 
@@ -90,7 +102,7 @@ export function EnchantedHeading({
     <Tag
       ref={headingRef}
       aria-label={text}
-      style={{ perspective: "900px" }}
+      style={{ perspective: "1000px" }}
       className={className}
     >
       {words.map((word, wIdx) => (

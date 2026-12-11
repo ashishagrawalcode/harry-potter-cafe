@@ -14,8 +14,20 @@ export function ScrollController() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const nativeProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgressRef.current = max > 0 ? window.scrollY / max : 0;
+    };
+
+    // Reduced motion: no smooth-scroll, but the 3D scene must still follow the page.
     if (prefersReducedMotion) {
-      return;
+      nativeProgress();
+      window.addEventListener("scroll", nativeProgress, { passive: true });
+      window.addEventListener("resize", nativeProgress);
+      return () => {
+        window.removeEventListener("scroll", nativeProgress);
+        window.removeEventListener("resize", nativeProgress);
+      };
     }
 
     const lenis = new Lenis({
@@ -31,11 +43,20 @@ export function ScrollController() {
     const tick = (time: number) => {
       lenis.raf(time * 1000);
     };
-
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Lazy videos and reveals change page height; keep ScrollTrigger measurements fresh.
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.body);
+
     return () => {
+      clearTimeout(refreshTimer);
+      ro.disconnect();
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
